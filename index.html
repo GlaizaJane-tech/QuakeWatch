@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a2b">
+  <meta name="description" content="QuakeWatch Philippines combines weather forecasts and earthquake data in one dashboard.">
+  <title>QuakeWatch | Philippines</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⌁</div>
+        <div><strong>QuakeWatch</strong><span>PHILIPPINES</span></div>
+        <button class="close-nav icon-button" id="closeNav" aria-label="Close navigation">×</button>
+      </div>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#overview">◫ <span>Overview</span></a>
+        <a class="nav-link" href="#weather">☼ <span>Weather</span></a>
+        <a class="nav-link" href="#earthquakes">⌁ <span>Earthquakes</span></a>
+        <a class="nav-link" href="#about">ⓘ <span>About this project</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="region-card"><i></i><div><b>Monitoring region</b><span>Philippines</span></div></div>
+        <p>Public data for learning and information. Not an emergency alert service.</p>
+      </div>
+    </aside>
+    <button class="mobile-backdrop" id="mobileBackdrop" aria-label="Close navigation"></button>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="menu-button icon-button" id="openNav" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+        <div class="top-actions">
+          <span class="live-indicator"><i></i> LIVE DATA</span>
+          <button class="refresh-button" id="refreshButton"><span class="refresh-symbol">↻</span> <span>Refresh</span></button>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <div>
+          <div class="eyebrow">ENVIRONMENTAL ANALYTICS</div>
+          <h1>Weather &amp; Earthquake Overview</h1>
+          <p>Understand local weather conditions and recent seismic activity across the Philippines.</p>
+        </div>
+        <div class="location-pill">⌖ <span>Davao City, Philippines</span></div>
+      </section>
+
+      <section class="stat-grid" aria-label="Summary statistics">
+        <article class="stat-card"><div class="stat-icon purple">♨</div><div class="stat-copy"><span class="stat-label">CURRENT TEMPERATURE</span><strong id="temperatureValue">—</strong><small id="weatherSummary">Waiting for weather data</small></div></article>
+        <article class="stat-card"><div class="stat-icon teal">◌</div><div class="stat-copy"><span class="stat-label">RELATIVE HUMIDITY</span><strong id="humidityValue">—</strong><small>Current conditions</small></div></article>
+        <article class="stat-card"><div class="stat-icon orange">⌁</div><div class="stat-copy"><span class="stat-label">EARTHQUAKES · 7 DAYS</span><strong id="quakeCount">—</strong><small>Within Philippines search area</small></div></article>
+        <article class="stat-card"><div class="stat-icon rose">△</div><div class="stat-copy"><span class="stat-label">STRONGEST EVENT</span><strong id="strongestValue">—</strong><small id="strongestPlace">No events returned</small></div></article>
+      </section>
+
+      <div class="section-title" id="weather">
+        <div><span class="section-kicker">01 / WEATHER</span><h2>Weather forecast</h2></div>
+        <span class="section-note">▦ &nbsp;7-day outlook</span>
+      </div>
+      <div class="error-banner" id="weatherError" role="alert" hidden></div>
+      <div class="chart-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Temperature forecast</h3><p>Daily minimum and maximum temperature · °C</p></div></div>
+          <div class="chart-wrap"><canvas id="temperatureChart" aria-label="Line chart showing minimum and maximum daily temperature"></canvas><div class="chart-empty" id="temperatureEmpty">Loading temperature forecast…</div></div>
+          <div class="chart-legend"><span><i class="legend-purple"></i> Max temp</span><span><i class="legend-teal"></i> Min temp</span></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Expected rainfall</h3><p>Daily precipitation total · mm</p></div></div>
+          <div class="chart-wrap"><canvas id="rainChart" aria-label="Bar chart showing daily rainfall forecast"></canvas><div class="chart-empty" id="rainEmpty">Loading rainfall forecast…</div></div>
+          <div class="chart-legend"><span><i class="legend-purple"></i> Rainfall</span></div>
+        </section>
+      </div>
+      <div class="current-weather-strip">
+        <div class="weather-condition"><div class="weather-big-icon" id="weatherIcon">☀</div><div><span>RIGHT NOW IN DAVAO</span><b id="currentCondition">Loading current conditions…</b></div></div>
+        <div class="weather-detail">Feels like <b id="feelsLike">—</b></div>
+        <div class="weather-detail">Wind <b id="windSpeed">—</b></div>
+        <div class="weather-detail">Precipitation <b id="precipitation">—</b></div>
+      </div>
+
+      <div class="section-title earthquake-heading" id="earthquakes">
+        <div><span class="section-kicker">02 / SEISMIC ACTIVITY</span><h2>Earthquake activity</h2></div>
+        <span class="section-note">⌖ &nbsp;Philippines region · Last 7 days</span>
+      </div>
+      <div class="error-banner" id="quakeError" role="alert" hidden></div>
+      <div class="chart-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Magnitude distribution</h3><p>Number of events by magnitude range</p></div></div>
+          <div class="donut-layout"><div class="donut-wrap"><canvas id="magnitudeChart" aria-label="Doughnut chart showing earthquake magnitude groups"></canvas><div class="donut-center"><strong id="donutTotal">0</strong><span>EVENTS</span></div></div><div class="donut-legend" id="magnitudeLegend"></div></div>
+          <div class="chart-empty standalone-empty" id="magnitudeEmpty">Loading earthquake records…</div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Magnitude vs. depth</h3><p>Each dot represents one earthquake · depth in km</p></div></div>
+          <div class="chart-wrap"><canvas id="scatterChart" aria-label="Scatter plot comparing earthquake magnitude and depth"></canvas><div class="chart-empty" id="scatterEmpty">Loading earthquake records…</div></div>
+        </section>
+      </div>
+
+      <section class="panel records-panel">
+        <div class="panel-heading"><div><h3>Recent earthquake records</h3><p>Latest events returned by the USGS catalog</p></div></div>
+        <div class="table-scroll"><table><thead><tr><th>LOCATION</th><th>MAGNITUDE</th><th>DEPTH</th><th>DATE &amp; TIME</th><th></th></tr></thead><tbody id="quakeTable"><tr><td colspan="5" class="table-message">Loading earthquake records…</td></tr></tbody></table></div>
+      </section>
+
+      <footer id="about">
+        <div><div class="footer-brand">⌁ &nbsp;QuakeWatch</div><p>Educational dashboard using public weather and earthquake data.</p></div>
+        <div class="footer-meta"><span>Weather: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span><span>Seismic: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noreferrer">USGS</a></span><span id="lastUpdated">Waiting for data</span></div>
+      </footer>
+      <p class="disclaimer">△ &nbsp;Informational use only. For official earthquake information and safety guidance in the Philippines, consult PHIVOLCS and local authorities.</p>
+    </main>
+  </div>
+</body>
+</html>
